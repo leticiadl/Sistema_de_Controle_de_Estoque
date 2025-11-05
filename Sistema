@@ -1,0 +1,226 @@
+import javax.swing.JOptionPane;
+
+public class studies {
+    public static void main(String[] args) {
+
+        int martelo = 15;
+        int machado = 12;
+        int parafusadeira = 5;
+        int prego = 84;
+        int parafuso = 167;
+
+        String historico = "";
+
+        String usuario = "";
+        boolean nomeValido = false;
+        while (!nomeValido) {
+            usuario = JOptionPane.showInputDialog(null, "Informe seu nome por gentileza:");
+            if (usuario != null && usuario.matches("[a-zA-ZÀ-ÿ\\s]{3,}")) {
+                nomeValido = true;
+            } else {
+                JOptionPane.showMessageDialog(null, "Nome inválido! Digite apenas letras (mínimo 3 caracteres).");
+            }
+        }
+
+        boolean continuar = true;
+
+        while (continuar) {
+
+            String produto = JOptionPane.showInputDialog(null,
+                    "Olá " + usuario + ", escolha uma opção de produto para verificação das informações:" +
+                            "\n 1- Martelo \n 2- Machado \n 3- Parafusadeira \n 4- Pregos \n 5- Parafuso \n 6- Visualizar Log e Encerrar");
+
+            if (produto == null || produto.equals("6")) {
+                continuar = false;
+                break;
+            }
+
+            switch (produto) {
+                case "1" -> {
+                    String acao1 = JOptionPane.showInputDialog(null, "Temos " + martelo + " martelos em estoque! O que deseja fazer?" +
+                            "\n 1- Adicionar \n 2- Remover \n 3- Editar \n 4- Confirmar");
+                    switch (acao1) {
+                        case "1" -> {
+                            int quantidade = Integer.parseInt(JOptionPane.showInputDialog(null, "Quantidade a ser adicionada:"));
+                            martelo += quantidade;
+                            historico += usuario + " adicionou " + quantidade + " martelos. Novo estoque: " + martelo + "\n";
+                            JOptionPane.showMessageDialog(null, "Novo estoque disponível: " + martelo);
+                            JOptionPane.showMessageDialog(null, "Agradecemos a preferência, até breve, " + usuario + "!");
+                        }
+                        case "2" -> {
+                            int quantidade = Integer.parseInt(JOptionPane.showInputDialog(null, "Quantidade a ser removida:"));
+                            if (quantidade <= martelo) {
+                                martelo -= quantidade;
+                                historico += usuario + " removeu " + quantidade + " martelos. Novo estoque: " + martelo + "\n";
+                                JOptionPane.showMessageDialog(null, "Novo estoque disponível: " + martelo);
+                            } else {
+                                JOptionPane.showMessageDialog(null, "Estoque insuficiente!");
+                            }
+                            JOptionPane.showMessageDialog(null, "Agradecemos a preferência, até breve, " + usuario + "!");
+                        }
+                        case "3" -> {
+                            int quantidade = Integer.parseInt(JOptionPane.showInputDialog(null, "Adicionar novo estoque:"));
+                            int antigo = martelo;
+                            martelo = quantidade;
+                            historico += usuario + " alterou o estoque de martelo de " + antigo + " para " + martelo + "\n";
+                            JOptionPane.showMessageDialog(null, "Novo estoque disponível: " + martelo);
+                            JOptionPane.showMessageDialog(null, "Agradecemos a preferência, até breve, " + usuario + "!");
+                        }
+                        case "4" -> JOptionPane.showMessageDialog(null, "Agradecemos a preferência, até breve, " + usuario + "!");
+                        default -> JOptionPane.showMessageDialog(null, "Ação inválida.");
+                    }
+                }
+
+                case "2" -> {
+                    String acao2 = JOptionPane.showInputDialog(null, "Temos " + machado + " machados em estoque! O que deseja fazer?" +
+                            "\n 1- Adicionar \n 2- Remover \n 3- Editar \n 4- Confirmar");
+                    switch (acao2) {
+                        case "1" -> {
+                            int quantidade = Integer.parseInt(JOptionPane.showInputDialog(null, "Quantidade a ser adicionada:"));
+                            machado += quantidade;
+                            historico += usuario + " adicionou " + quantidade + " machados. Novo estoque: " + machado + "\n";
+                            JOptionPane.showMessageDialog(null, "Novo estoque disponível: " + machado);
+                            JOptionPane.showMessageDialog(null, "Agradecemos a preferência, até breve, " + usuario + "!");
+                        }
+                        case "2" -> {
+                            int quantidade = Integer.parseInt(JOptionPane.showInputDialog(null, "Quantidade a ser removida:"));
+                            if (quantidade <= machado) {
+                                machado -= quantidade;
+                                historico += usuario + " removeu " + quantidade + " machados. Novo estoque: " + machado + "\n";
+                                JOptionPane.showMessageDialog(null, "Novo estoque disponível: " + machado);
+                            } else {
+                                JOptionPane.showMessageDialog(null, "Estoque insuficiente!");
+                            }
+                            JOptionPane.showMessageDialog(null, "Agradecemos a preferência, até breve, " + usuario + "!");
+                        }
+                        case "3" -> {
+                            int quantidade = Integer.parseInt(JOptionPane.showInputDialog(null, "Adicionar novo estoque:"));
+                            int antigo = machado;
+                            machado = quantidade;
+                            historico += usuario + " alterou o estoque de machado de " + antigo + " para " + machado + "\n";
+                            JOptionPane.showMessageDialog(null, "Novo estoque disponível: " + machado);
+                            JOptionPane.showMessageDialog(null, "Agradecemos a preferência, até breve, " + usuario + "!");
+                        }
+                        case "4" -> JOptionPane.showMessageDialog(null, "Agradecemos a preferência, até breve, " + usuario + "!");
+                        default -> JOptionPane.showMessageDialog(null, "Ação inválida.");
+                    }
+                }
+
+                case "3" -> {
+                    String acao3 = JOptionPane.showInputDialog(null, "Temos " + parafusadeira + " parafusadeiras em estoque! O que deseja fazer?" +
+                            "\n 1- Adicionar \n 2- Remover \n 3- Editar \n 4- Confirmar");
+                    switch (acao3) {
+                        case "1" -> {
+                            int quantidade = Integer.parseInt(JOptionPane.showInputDialog(null, "Quantidade a ser adicionada:"));
+                            parafusadeira += quantidade;
+                            historico += usuario + " adicionou " + quantidade + " parafusadeiras. Novo estoque: " + parafusadeira + "\n";
+                            JOptionPane.showMessageDialog(null, "Novo estoque disponível: " + parafusadeira);
+                            JOptionPane.showMessageDialog(null, "Agradecemos a preferência, até breve, " + usuario + "!");
+                        }
+                        case "2" -> {
+                            int quantidade = Integer.parseInt(JOptionPane.showInputDialog(null, "Quantidade a ser removida:"));
+                            if (quantidade <= parafusadeira) {
+                                parafusadeira -= quantidade;
+                                historico += usuario + " removeu " + quantidade + " parafusadeiras. Novo estoque: " + parafusadeira + "\n";
+                                JOptionPane.showMessageDialog(null, "Novo estoque disponível: " + parafusadeira);
+                            } else {
+                                JOptionPane.showMessageDialog(null, "Estoque insuficiente!");
+                            }
+                            JOptionPane.showMessageDialog(null, "Agradecemos a preferência, até breve, " + usuario + "!");
+                        }
+                        case "3" -> {
+                            int quantidade = Integer.parseInt(JOptionPane.showInputDialog(null, "Adicionar novo estoque:"));
+                            int antigo = parafusadeira;
+                            parafusadeira = quantidade;
+                            historico += usuario + " alterou o estoque de parafusadeira de " + antigo + " para " + parafusadeira + "\n";
+                            JOptionPane.showMessageDialog(null, "Novo estoque disponível: " + parafusadeira);
+                            JOptionPane.showMessageDialog(null, "Agradecemos a preferência, até breve, " + usuario + "!");
+                        }
+                        case "4" -> JOptionPane.showMessageDialog(null, "Agradecemos a preferência, até breve, " + usuario + "!");
+                        default -> JOptionPane.showMessageDialog(null, "Ação inválida.");
+                    }
+                }
+
+                case "4" -> {
+                    String acao4 = JOptionPane.showInputDialog(null, "Temos " + prego + " pregos em estoque! O que deseja fazer?" +
+                            "\n 1- Adicionar \n 2- Remover \n 3- Editar \n 4- Confirmar");
+                    switch (acao4) {
+                        case "1" -> {
+                            int quantidade = Integer.parseInt(JOptionPane.showInputDialog(null, "Quantidade a ser adicionada:"));
+                            prego += quantidade;
+                            historico += usuario + " adicionou " + quantidade + " pregos. Novo estoque: " + prego + "\n";
+                            JOptionPane.showMessageDialog(null, "Novo estoque disponível: " + prego);
+                            JOptionPane.showMessageDialog(null, "Agradecemos a preferência, até breve, " + usuario + "!");
+                        }
+                        case "2" -> {
+                            int quantidade = Integer.parseInt(JOptionPane.showInputDialog(null, "Quantidade a ser removida:"));
+                            if (quantidade <= prego) {
+                                prego -= quantidade;
+                                historico += usuario + " removeu " + quantidade + " pregos. Novo estoque: " + prego + "\n";
+                                JOptionPane.showMessageDialog(null, "Novo estoque disponível: " + prego);
+                            } else {
+                                JOptionPane.showMessageDialog(null, "Estoque insuficiente!");
+                            }
+                            JOptionPane.showMessageDialog(null, "Agradecemos a preferência, até breve, " + usuario + "!");
+                        }
+                        case "3" -> {
+                            int quantidade = Integer.parseInt(JOptionPane.showInputDialog(null, "Adicionar novo estoque:"));
+                            int antigo = prego;
+                            prego = quantidade;
+                            historico += usuario + " alterou o estoque de prego de " + antigo + " para " + prego + "\n";
+                            JOptionPane.showMessageDialog(null, "Novo estoque disponível: " + prego);
+                            JOptionPane.showMessageDialog(null, "Agradecemos a preferência, até breve, " + usuario + "!");
+                        }
+                        case "4" -> JOptionPane.showMessageDialog(null, "Agradecemos a preferência, até breve, " + usuario + "!");
+                        default -> JOptionPane.showMessageDialog(null, "Ação inválida.");
+                    }
+                }
+
+                case "5" -> {
+                    String acao5 = JOptionPane.showInputDialog(null, "Temos " + parafuso + " parafusos em estoque! O que deseja fazer?" +
+                            "\n 1- Adicionar \n 2- Remover \n 3- Editar \n 4- Confirmar");
+                    switch (acao5) {
+                        case "1" -> {
+                            int quantidade = Integer.parseInt(JOptionPane.showInputDialog(null, "Quantidade a ser adicionada:"));
+                            parafuso += quantidade;
+                            historico += usuario + " adicionou " + quantidade + " parafusos. Novo estoque: " + parafuso + "\n";
+                            JOptionPane.showMessageDialog(null, "Novo estoque disponível: " + parafuso);
+                            JOptionPane.showMessageDialog(null, "Agradecemos a preferência, até breve, " + usuario + "!");
+                        }
+                        case "2" -> {
+                            int quantidade = Integer.parseInt(JOptionPane.showInputDialog(null, "Quantidade a ser removida:"));
+                            if (quantidade <= parafuso) {
+                                parafuso -= quantidade;
+                                historico += usuario + " removeu " + quantidade + " parafusos. Novo estoque: " + parafuso + "\n";
+                                JOptionPane.showMessageDialog(null, "Novo estoque disponível: " + parafuso);
+                            } else {
+                                JOptionPane.showMessageDialog(null, "Estoque insuficiente!");
+                            }
+                            JOptionPane.showMessageDialog(null, "Agradecemos a preferência, até breve, " + usuario + "!");
+                        }
+                        case "3" -> {
+                            int quantidade = Integer.parseInt(JOptionPane.showInputDialog(null, "Adicionar novo estoque:"));
+                            int antigo = parafuso;
+                            parafuso = quantidade;
+                            historico += usuario + " alterou o estoque de parafuso de " + antigo + " para " + parafuso + "\n";
+                            JOptionPane.showMessageDialog(null, "Novo estoque disponível: " + parafuso);
+                            JOptionPane.showMessageDialog(null, "Agradecemos a preferência, até breve, " + usuario + "!");
+                        }
+                        case "4" -> JOptionPane.showMessageDialog(null, "Agradecemos a preferência, até breve, " + usuario + "!");
+                        default -> JOptionPane.showMessageDialog(null, "Ação inválida.");
+                    }
+                }
+
+                default -> JOptionPane.showMessageDialog(null, "Opção inválida.");
+            }
+        }
+
+        if (historico.equals("")) {
+            historico = "Nenhuma ação registrada.";
+        }
+
+        JOptionPane.showMessageDialog(null,
+                "=== LOG COMPLETO ===\n" + historico +
+                        "\n\nPrograma encerrado. Obrigado por usar o sistema, " + usuario + "!");
+    }
+}
